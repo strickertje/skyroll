@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyroll</title>
+<meta name="claude:search" content="Skyroll is an original 3D tilt-and-roll ball game for the iPhone that installs to the home screen as a web app. You tilt a floating course to roll a ball past bumpers, collect lantern gems and reach the goal ring before time runs out. It has a dusk lantern-festival look. It belongs to the marble-rolling, tilt-the-maze arcade genre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Tilt the floating course, grab the lanterns and roll to the goal ring before time runs out.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Skyroll">
+<meta name="theme-color" content="#1b1f4b">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="touch-layer"></div>
+
+<div id="hud">
+  <span id="hud-gems">0 / 14</span>
+  <span id="hud-time">60.0</span>
+  <button id="btn-restart" type="button" aria-label="Restart">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9"/>
+      <path d="M20.5 3.5v5h-5"/>
+    </svg>
+  </button>
+  <span id="hud-speed">0 km/h</span>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="overlay">
+  <div class="card">
+    <div class="card-head">
+      <h1 id="overlay-title">Skyroll</h1>
+      <p id="overlay-sub">Tilt the course. Grab the lanterns. Reach the ring.</p>
+      <div id="overlay-stats"></div>
+    </div>
+    <div class="card-actions">
+      <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+      <div class="btn-row">
+        <button id="btn-tilt" class="btn btn-secondary" type="button">Tilt controls: off</button>
+        <button id="btn-sound" class="btn btn-secondary" type="button">Sound: on</button>
+      </div>
+      <p id="overlay-hint">Drag anywhere to tilt. Arrow keys on desktop.</p>
+    </div>
+  </div>
+  <div id="install-hint">
+    <span>Install: Share → Add to Home Screen</span>
+    <button id="install-hint-close" type="button" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  try {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  } catch (e) {}
+
+  try {
+    var hint = document.getElementById('install-hint');
+    var key = 'skyroll.installHintDismissed';
+    var ua = navigator.userAgent || '';
+    // iPadOS reports itself as a Mac; the touch-point check tells them apart.
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+    var standalone = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(key) === '1'; } catch (e) {}
+    if (isIOS && isSafari && !standalone && !dismissed) hint.classList.add('show');
+    document.getElementById('install-hint-close').addEventListener('click', function () {
+      hint.classList.remove('show');
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
