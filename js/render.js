@@ -23,7 +23,7 @@ const MAX_TILT = (12 * Math.PI) / 180;
 const TILE = 2;
 const POP_TIME = 0.28;
 const CAM_BACK = 6.5;
-const CAM_UP = 3.6;
+const CAM_UP = 5;
 
 const FACES = [
   { n: [1, 0, 0], u: [0, 0, -1], v: [0, 1, 0] },
